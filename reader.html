@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reader Mini</title>
+  <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" title="Reader Mini">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span class="brand-name">Reader</span>
+      <span class="brand-tag">Mini</span>
+    </div>
+    <div class="topbar-controls">
+      <div class="detected-wrapper">
+        <button id="btn-subscribe-detected" class="btn btn-accent hidden" type="button"
+                title="Subscribe to feed(s) detected on the current page">
+          + Subscribe to Current Page Feed<span id="detected-caret" class="caret">▾</span>
+        </button>
+        <div id="detected-popover" class="popover hidden"></div>
+      </div>
+      <button id="btn-refresh" class="btn" type="button" title="Refresh all feeds (r)">
+        <span id="refresh-icon" class="refresh-icon" aria-hidden="true">↻</span>
+        <span id="refresh-label">Refresh</span>
+      </button>
+      <button id="btn-import-opml" class="btn" type="button" title="Import subscriptions from an OPML file">
+        <span>Import</span><span class="hide-sm"> OPML</span>
+      </button>
+      <input id="opml-file-input" type="file" accept=".opml,.xml,text/xml,application/xml" hidden>
+      <button id="btn-export-opml" class="btn" type="button" title="Export subscriptions to an OPML file">
+        <span>Export</span><span class="hide-sm"> OPML</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+  <main class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Subscriptions sidebar">
+      <div class="sidebar-top">
+        <span class="sidebar-heading">Reader Mini</span>
+        <button id="btn-close-sidebar" class="btn-icon sidebar-close" type="button" title="Close menu">×</button>
+      </div>
+
+      <nav class="views" aria-label="Filters">
+        <button class="view-item active" type="button" data-view="all">
+          <span class="view-icon" aria-hidden="true">☰</span>
+          <span class="view-name">All Items</span>
+          <span id="count-all" class="count-pill muted">0</span>
+        </button>
+        <button class="view-item" type="button" data-view="starred">
+          <span class="view-icon star-icon" aria-hidden="true">★</span>
+          <span class="view-name">Starred</span>
+          <span id="count-starred" class="count-pill muted">0</span>
+        </button>
+        <button class="view-item" type="button" data-view="unread">
+          <span class="view-icon unread-icon" aria-hidden="true">●</span>
+          <span class="view-name">Unread</span>
+          <span id="count-unread" class="count-pill">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-subhead">
+        <span>Subscriptions</span>
+        <span id="feed-total-count" class="feed-total-count">0</span>
+      </div>
+      <ul id="feed-list" class="feed-list"></ul>
+      <div id="feed-error-note" class="feed-error-note hidden" role="status"></div>
+
+      <form id="add-feed-form" class="add-feed-form" autocomplete="off">
+        <label for="add-feed-input" class="sr-only">Feed or website URL</label>
+        <input id="add-feed-input" type="text" inputmode="url" placeholder="+ Add Feed (URL or site)" aria-label="Add feed URL">
+        <button id="btn-add-feed" type="submit" class="btn btn-add" title="Subscribe">+</button>
+      </form>
+    </aside>
+
+    <section id="list-pane" class="list-pane" aria-label="Article list">
+      <div class="list-header">
+        <button id="btn-mobile-feeds" class="btn-icon mobile-menu-btn" type="button" title="Show subscriptions" aria-label="Show subscriptions">☰</button>
+        <div class="list-heading">
+          <h1 id="list-title">All Items</h1>
+          <div id="list-subtitle" class="list-subtitle"></div>
+        </div>
+        <button id="btn-mark-all-read" class="btn btn-small" type="button" title="Mark visible items as read">Mark read</button>
+      </div>
+      <div class="search-bar" id="search-bar">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <label for="search-input" class="sr-only">Search articles</label>
+        <input
+          id="search-input"
+          class="search-input"
+          type="search"
+          placeholder="Search titles, feeds, authors, or text…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search articles"
+        >
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button id="search-clear" class="search-clear hidden" type="button" aria-label="Clear search">×</button>
+      </div>
+      <div id="article-list" class="article-list" role="listbox" aria-label="Articles" tabindex="0"></div>
+      <div id="empty-list" class="empty-state hidden"></div>
+    </section>
+
+    <section id="reading-pane" class="reading-pane" aria-label="Reading pane">
+      <div class="mobile-reader-bar">
+        <button id="btn-mobile-back" class="btn" type="button">← Back to list</button>
+      </div>
+
+      <article id="article-detail" class="article-detail hidden">
+        <div id="detail-meta" class="detail-meta"></div>
+        <h2 class="detail-title">
+          <a id="detail-title-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+        </h2>
+        <div class="detail-actions">
+          <button id="btn-detail-star" class="btn btn-small" type="button" title="Toggle star (s)">☆ Star</button>
+          <button id="btn-detail-read" class="btn btn-small" type="button" title="Toggle read/unread (m)">Mark as unread</button>
+          <a id="btn-open-original" class="btn btn-small" href="#" target="_blank" rel="noopener noreferrer" title="Open original article (v)">Open Original ↗</a>
+        </div>
+        <hr class="detail-divider">
+        <div id="detail-content" class="detail-content"></div>
+      </article>
+
+      <div id="empty-detail" class="empty-state detail-empty">
+        <div class="empty-logo">Reader</div>
+        <p>Select an article from the list to start reading.</p>
+        <div class="shortcut-help">
+          <div><kbd>j</kbd> Next &amp; mark read</div>
+          <div><kbd>k</kbd> Previous article</div>
+          <div><kbd>m</kbd> Toggle read/unread</div>
+          <div><kbd>s</kbd> Toggle star</div>
+          <div><kbd>v</kbd> Open original</div>
+          <div><kbd>r</kbd> Refresh feeds</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="reader.js"></script>
+</body>
+</html>

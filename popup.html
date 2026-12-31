@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=375, initial-scale=1, viewport-fit=cover" />
+    <title>Reader Mini Preview</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="phone-screen" id="phone-screen">
+      <div class="phone-inner" id="phone-inner">
+        <header class="topbar">
+          <div class="topbar-left">
+            <div class="filter-pill" role="tablist" aria-label="Article filter">
+              <button type="button" class="filter-btn is-active" data-filter="catchup" role="tab" aria-selected="true">
+                Catch-Up
+              </button>
+              <button type="button" class="filter-btn" data-filter="unread" role="tab" aria-selected="false">
+                Unread
+              </button>
+              <button type="button" class="filter-btn" data-filter="starred" role="tab" aria-selected="false">
+                Starred
+              </button>
+            </div>
+            <span class="card-counter" id="card-counter" aria-live="polite">0 / 0</span>
+          </div>
+
+          <div class="topbar-right">
+            <button type="button" class="top-icon-btn" id="btn-popup-search" title="Search stories" aria-label="Search stories" aria-expanded="false" aria-controls="popup-search">
+              <span aria-hidden="true">⌕</span>
+            </button>
+            <button type="button" class="top-icon-btn" id="btn-refresh" title="Refresh feeds (r)" aria-label="Refresh feeds">
+              <span class="refresh-glyph" id="refresh-glyph">↻</span>
+            </button>
+            <button type="button" class="full-view-btn" id="btn-full-view" title="Open the full Reader Mini tab">
+              Full View <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="popup-search hidden" id="popup-search">
+          <span class="popup-search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="popup-search-input"
+            class="popup-search-input"
+            placeholder="Search stories…"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="Search preview stories"
+          />
+          <button type="button" class="popup-search-clear hidden" id="popup-search-clear" aria-label="Clear search">×</button>
+        </div>
+
+        <button type="button" class="subscribe-pill hidden" id="subscribe-pill" aria-label="Subscribe to feed detected on this page">
+          <span class="subscribe-plus" aria-hidden="true">+</span>
+          <span class="subscribe-text" id="subscribe-text">Subscribe to current site</span>
+        </button>
+
+        <main class="reel" id="reel" aria-label="Article preview reel"></main>
+
+        <section class="empty-state hidden" id="empty-state" aria-live="polite">
+          <div class="empty-orb" aria-hidden="true">✦</div>
+          <h2 id="empty-title">All caught up</h2>
+          <p id="empty-text">New articles will appear here as a swipeable preview reel.</p>
+          <button type="button" class="empty-refresh-btn" id="btn-empty-refresh">Refresh feeds</button>
+        </section>
+
+        <div class="popup-toast hidden" id="popup-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
